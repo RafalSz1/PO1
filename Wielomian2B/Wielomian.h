@@ -34,7 +34,7 @@ public:
     Wielomian(const char* napis);
     Wielomian(const Wielomian& w);
     Wielomian(const BazaWielomianu& w);
-    ~Wielomian() overrride;
+    virtual ~Wielomian();
 
     Wielomian& operator=(const Wielomian& w);
     Wielomian& operator=(const BazaWielomianu& w);
