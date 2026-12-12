@@ -1,30 +1,46 @@
-﻿#include <iostream>
+#include <cstdio>
+#include <cmath>
 #include "Klasyfikator1NS.h"
+#include "DaneTab.h"
 
-float OcenaKlasyfikacji(Klasy kl1, Klasy kl2)
+static float OdlegloscEuklidesowa(ObiektDanych* a, ObiektDanych* b)
 {
-    unsigned int licznik = 0;
-    for (int i = 0; i < kl1.Dlugosc(); i++)
-    {
-        if (kl1[i] == kl2[i]) licznik++;
-    }
-    return licznik / kl1.Dlugosc();
+	float suma = 0.0f;
+	int wym = a->Wymiar();
+	for (int i = 0; i < wym; i++)
+	{
+		float roznica = a->Wspolrzedna(i) - b->Wspolrzedna(i);
+		suma += roznica * roznica;
+	}
+	return sqrtf(suma);
 }
 
+static float OcenaKlasyfikacji(Klasy kl1, Klasy kl2)
+{
+	if (kl1.Dlugosc() == 0)
+		return 0.0f;
 
+	int licznik = 0;
+	for (int i = 0; i < kl1.Dlugosc(); i++)
+	{
+		if (kl1[i] == kl2[i])
+			licznik++;
+	}
+	return static_cast<float>(licznik) / kl1.Dlugosc();
+}
 
 int main()
 {
-    KolekcjaDanych *k1 = new DaneTab("plik1.txt");
-    Klasyfikator1NS klasyfikator(k1);
-    KolekcjaDanych *k2 = new DaneTab("plik2.txt");
+	KolekcjaDanych* k1 = new DaneTab("iris-raw-half1.dat");
+	Klasyfikator1NS klasyfikator(k1, OdlegloscEuklidesowa);
+	DaneTab* k2 = new DaneTab("iris-raw-half2.dat");
 
-    Klasy klasy = klasyfikator.Klasyfikuj(k2);
-    float dokladnosc = OcenaKlasyfikacji(klasy, k2->Klasy());
-    std::cout << "Dokładność klasyfikacji: " << dokladnosc;
+	Klasy klasy = klasyfikator.Klasyfikuj(k2);
+	float dokladnosc = OcenaKlasyfikacji(klasy, k2->PobierzKlasy());
+	printf("Dokladnosc klasyfikacji: %f\n", dokladnosc);
 
-    delete[] k1;
-    delete[] k2;
+	delete k1;
+	delete k2;
 
-    return 0;
+	return 0;
 }
