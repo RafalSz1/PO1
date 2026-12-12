@@ -4,7 +4,8 @@
 class KolekcjaDanych
 {
 public:
-	virtual int Dlugosc() = 0;
+	virtual ~KolekcjaDanych() {}
+	virtual int Dlugosc() const = 0;
 	virtual ObiektDanych* Dane(int i) = 0;
-	virtual int Klasa(int i) = 0;
+	virtual int Klasa(int i) const = 0;
 };
