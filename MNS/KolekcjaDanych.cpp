@@ -1,1 +1,0 @@
-#include "KolekcjaDanych.h"
