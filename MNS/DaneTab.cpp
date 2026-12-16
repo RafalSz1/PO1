@@ -5,6 +5,18 @@
 
 using namespace std;
 
+vector<string> split(const string& s)
+{
+	istringstream iss(s);
+	string s;
+	vector<string> wynik;
+	while (!iss.eof())
+	{
+		iss >> s;
+		wynik.push_back(s);
+	}
+	return wynik;
+}
 DaneTab::DaneTab(const char* plik)
 {
 	ifstream strumien(plik);
