@@ -1,5 +1,6 @@
 #include "DaneTab.h"
 #include <fstream>
+#include <sstream>
 #include <vector>
 #include <string>
 
@@ -8,27 +9,28 @@ using namespace std;
 vector<string> split(const string& s)
 {
 	istringstream iss(s);
-	string s;
+	string slowo;
 	vector<string> wynik;
-	while (!iss.eof())
+	while (iss >> slowo)
 	{
-		iss >> s;
-		wynik.push_back(s);
+		wynik.push_back(slowo);
 	}
 	return wynik;
 }
+
 DaneTab::DaneTab(const char* plik)
 {
 	ifstream strumien(plik);
+	string s;
 
-	while (!strumien.eof())
+	while (getline(strumien, s))
 	{
-		string s;
-		getline(strumien, s);
 		vector<string> fragmenty = split(s);
-		vector<float> wsp(fragmenty.size() - 1);
+		if (fragmenty.size() < 2)
+			continue;
 
-		for (int i = 0; i < wsp.size(); i++)
+		vector<float> wsp(fragmenty.size() - 1);
+		for (size_t i = 0; i < wsp.size(); i++)
 			wsp[i] = stof(fragmenty[i]);
 
 		int klasa = stoi(fragmenty.back());
@@ -38,6 +40,26 @@ DaneTab::DaneTab(const char* plik)
 
 void DaneTab::DodajObiekt(vector<float> wsp, int klasa)
 {
-	obiekty.push_back(ObiektTab(wsp);
+	obiekty.push_back(ObiektTab(wsp));
 	klasy.Dodaj(klasa);
+}
+
+int DaneTab::Dlugosc() const
+{
+	return (int) obiekty.size();
+}
+
+ObiektDanych* DaneTab::Dane(int i)
+{
+	return &obiekty[i];
+}
+
+int DaneTab::Klasa(int i) const
+{
+	return klasy[i];
+}
+
+Klasy DaneTab::PobierzKlasy() const
+{
+	return klasy;
 }
