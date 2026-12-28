@@ -11,7 +11,7 @@ ObiektTab::ObiektTab(const std::vector<float>& wspolrzedne)
 
 int ObiektTab::Wymiar() const
 {
-	return static_cast<int>(wsp.size());
+	return (int) wsp.size();
 }
 
 float ObiektTab::Wspolrzedna(int idx) const
